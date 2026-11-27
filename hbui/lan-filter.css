@@ -1,0 +1,187 @@
+/* LAN + Friends toggle.
+   Textures come from the game's theme variables (--pressableElevated...),
+   the same ones Ore UI uses for "Create new world", so no generated class
+   names are needed and the look follows the active theme. */
+
+#ore-lanf-slot {
+  min-width: 0;
+}
+
+/* Floating fallback, only used if the button row can't be found. */
+#ore-lanf-slot.ore-lanf-mode-floating {
+  position: fixed;
+  right: 2rem;
+  bottom: 2.4rem;
+  width: 25.6rem;
+  max-width: 45vw;
+  z-index: 100;
+}
+
+#ore-lanf-slot.ore-lanf-mode-hidden {
+  display: none;
+}
+
+.ore-lanf-spacer-fallback {
+  flex-shrink: 0;
+  width: 1.6rem;
+  height: 1.6rem;
+}
+
+.ore-lanf-button {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  /* Like Ore UI buttons: occupies 4.4rem in the row, the 0.4rem 3D edge
+     hangs below it, so the row height stays the same as the game's. */
+  flex-shrink: 0;
+  height: 4.8rem;
+  min-height: 4.8rem;
+  max-height: 4.8rem;
+  margin-top: 0;
+  margin-bottom: -0.4rem;
+  image-rendering: pixelated;
+  cursor: pointer;
+  user-select: none;
+  overflow: hidden;
+}
+
+/* Elevated buttons drop 0.4rem when pressed, like the game's buttons. */
+.ore-lanf-button.is-pressed {
+  height: 4.4rem;
+  min-height: 4.4rem;
+  max-height: 4.4rem;
+  margin-top: 0.4rem;
+}
+
+.ore-lanf-mode-floating .ore-lanf-button {
+  margin-bottom: 0;
+}
+
+.ore-lanf-mode-floating .ore-lanf-button.is-pressed {
+  margin-bottom: 0;
+}
+
+.ore-lanf-button.is-primary {
+  border-top-width: var(--pressableElevatedPrimaryDefaultBorderTopWidth);
+  border-right-width: var(--pressableElevatedPrimaryDefaultBorderRightWidth);
+  border-bottom-width: var(--pressableElevatedPrimaryDefaultBorderBottomWidth);
+  border-left-width: var(--pressableElevatedPrimaryDefaultBorderLeftWidth);
+  border-image-source: var(--pressableElevatedPrimaryDefaultBorderImageSource);
+  border-image-slice: var(--pressableElevatedPrimaryDefaultBorderImageSlice);
+  border-image-width: var(--pressableElevatedPrimaryDefaultBorderImageWidth);
+  border-image-outset: var(--pressableElevatedPrimaryDefaultBorderImageOutset);
+}
+
+.ore-lanf-button.is-primary.is-hovered {
+  border-top-width: var(--pressableElevatedPrimaryHoveredBorderTopWidth);
+  border-right-width: var(--pressableElevatedPrimaryHoveredBorderRightWidth);
+  border-bottom-width: var(--pressableElevatedPrimaryHoveredBorderBottomWidth);
+  border-left-width: var(--pressableElevatedPrimaryHoveredBorderLeftWidth);
+  border-image-source: var(--pressableElevatedPrimaryHoveredBorderImageSource);
+  border-image-slice: var(--pressableElevatedPrimaryHoveredBorderImageSlice);
+  border-image-width: var(--pressableElevatedPrimaryHoveredBorderImageWidth);
+  border-image-outset: var(--pressableElevatedPrimaryHoveredBorderImageOutset);
+}
+
+.ore-lanf-button.is-primary.is-focused {
+  border-top-width: var(--pressableElevatedPrimaryFocusedBorderTopWidth);
+  border-right-width: var(--pressableElevatedPrimaryFocusedBorderRightWidth);
+  border-bottom-width: var(--pressableElevatedPrimaryFocusedBorderBottomWidth);
+  border-left-width: var(--pressableElevatedPrimaryFocusedBorderLeftWidth);
+  border-image-source: var(--pressableElevatedPrimaryFocusedBorderImageSource);
+  border-image-slice: var(--pressableElevatedPrimaryFocusedBorderImageSlice);
+  border-image-width: var(--pressableElevatedPrimaryFocusedBorderImageWidth);
+  border-image-outset: var(--pressableElevatedPrimaryFocusedBorderImageOutset);
+}
+
+.ore-lanf-button.is-primary.is-pressed {
+  border-top-width: var(--pressableElevatedPrimaryPressedBorderTopWidth);
+  border-right-width: var(--pressableElevatedPrimaryPressedBorderRightWidth);
+  border-bottom-width: var(--pressableElevatedPrimaryPressedBorderBottomWidth);
+  border-left-width: var(--pressableElevatedPrimaryPressedBorderLeftWidth);
+  border-image-source: var(--pressableElevatedPrimaryPressedBorderImageSource);
+  border-image-slice: var(--pressableElevatedPrimaryPressedBorderImageSlice);
+  border-image-width: var(--pressableElevatedPrimaryPressedBorderImageWidth);
+  border-image-outset: var(--pressableElevatedPrimaryPressedBorderImageOutset);
+}
+
+.ore-lanf-button.is-secondary {
+  border-top-width: var(--pressableElevatedSecondaryDefaultBorderTopWidth);
+  border-right-width: var(--pressableElevatedSecondaryDefaultBorderRightWidth);
+  border-bottom-width: var(--pressableElevatedSecondaryDefaultBorderBottomWidth);
+  border-left-width: var(--pressableElevatedSecondaryDefaultBorderLeftWidth);
+  border-image-source: var(--pressableElevatedSecondaryDefaultBorderImageSource);
+  border-image-slice: var(--pressableElevatedSecondaryDefaultBorderImageSlice);
+  border-image-width: var(--pressableElevatedSecondaryDefaultBorderImageWidth);
+  border-image-outset: var(--pressableElevatedSecondaryDefaultBorderImageOutset);
+}
+
+.ore-lanf-button.is-secondary.is-hovered {
+  border-top-width: var(--pressableElevatedSecondaryHoveredBorderTopWidth);
+  border-right-width: var(--pressableElevatedSecondaryHoveredBorderRightWidth);
+  border-bottom-width: var(--pressableElevatedSecondaryHoveredBorderBottomWidth);
+  border-left-width: var(--pressableElevatedSecondaryHoveredBorderLeftWidth);
+  border-image-source: var(--pressableElevatedSecondaryHoveredBorderImageSource);
+  border-image-slice: var(--pressableElevatedSecondaryHoveredBorderImageSlice);
+  border-image-width: var(--pressableElevatedSecondaryHoveredBorderImageWidth);
+  border-image-outset: var(--pressableElevatedSecondaryHoveredBorderImageOutset);
+}
+
+.ore-lanf-button.is-secondary.is-focused {
+  border-top-width: var(--pressableElevatedSecondaryFocusedBorderTopWidth);
+  border-right-width: var(--pressableElevatedSecondaryFocusedBorderRightWidth);
+  border-bottom-width: var(--pressableElevatedSecondaryFocusedBorderBottomWidth);
+  border-left-width: var(--pressableElevatedSecondaryFocusedBorderLeftWidth);
+  border-image-source: var(--pressableElevatedSecondaryFocusedBorderImageSource);
+  border-image-slice: var(--pressableElevatedSecondaryFocusedBorderImageSlice);
+  border-image-width: var(--pressableElevatedSecondaryFocusedBorderImageWidth);
+  border-image-outset: var(--pressableElevatedSecondaryFocusedBorderImageOutset);
+}
+
+.ore-lanf-button.is-secondary.is-pressed {
+  border-top-width: var(--pressableElevatedSecondaryPressedBorderTopWidth);
+  border-right-width: var(--pressableElevatedSecondaryPressedBorderRightWidth);
+  border-bottom-width: var(--pressableElevatedSecondaryPressedBorderBottomWidth);
+  border-left-width: var(--pressableElevatedSecondaryPressedBorderLeftWidth);
+  border-image-source: var(--pressableElevatedSecondaryPressedBorderImageSource);
+  border-image-slice: var(--pressableElevatedSecondaryPressedBorderImageSlice);
+  border-image-width: var(--pressableElevatedSecondaryPressedBorderImageWidth);
+  border-image-outset: var(--pressableElevatedSecondaryPressedBorderImageOutset);
+}
+
+.ore-lanf-label {
+  min-width: 0;
+  max-width: 100%;
+  padding-left: 1.2rem;
+  padding-right: 1.2rem;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-family: "Minecraft Seven v2", var(--localeSpecificNotoSansFonts);
+  font-size: 1.6rem;
+  font-weight: 400;
+  letter-spacing: 0.04rem;
+  line-height: 2rem;
+}
+
+.ore-lanf-button.is-primary .ore-lanf-label {
+  color: #ffffff;
+}
+
+.ore-lanf-button.is-secondary .ore-lanf-label {
+  color: #1e1e1f;
+}
+
+#ore-lanf-rem-probe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 10rem;
+  height: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
